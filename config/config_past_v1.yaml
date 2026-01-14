@@ -1,0 +1,22 @@
+BBOX:
+  h: 0.5604166666666667
+  w: 0.425
+  x: 0.409375
+  y: 0.2565885424613953
+DEVICE_ID: 6501617925484dee94e0e8b2c75858d6
+INTERVAL_SECONDS: 1
+MASTER_DEVICE_NAME: GBZ
+MASTER_IP_ADDRESS: 172.1.1.1
+MASTER_SCP_DIR: /home
+MODEL_PATH: models/model.onnx
+MQTT:
+  BROKER: localhost
+  PORT: 1883
+  TOPIC: fire/alert
+NO_FRAMES_COLLECT: 25
+REF_FRAME_PATH: ref.png
+SOURCE: 0
+STORED_DIR: colleceted_data
+app_password: 12345
+tflite_labels_path: models/labels.txt
+tflite_model_path: models/model.tflite

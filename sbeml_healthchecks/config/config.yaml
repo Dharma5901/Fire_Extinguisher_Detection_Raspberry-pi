@@ -1,0 +1,33 @@
+APP_PASSWORD: admin
+BBOX:
+  h: 0.5604166666666667
+  w: 0.425
+  x: 0.409375
+  y: 0.2565885424613953
+DEVICE_ID: ac62a270ac26478ea157d4e0b52d24f7
+EVENT_BUFFER:
+  BUFFER_DIR: /home/pi/fire/buffer
+  KEEP_AFTER_UPLOAD: true
+  MAX_DAYS: 7
+INFERENCE_FPS: 10
+INTERVAL_SECONDS: 1
+MASTER_DEVICE_NAME: GBZ
+MASTER_IP_ADDRESS: 172.1.1.1
+MASTER_SCP_DIR: /home
+MODEL_PATH: models/model.onnx
+MQTT:
+  ALERT_TOPIC: SBEML/ALERT/01
+  BROKER: 159.65.152.75
+  DEVICE_TOPIC: SBEML/01/
+  PASSWORD: katomaran2015$
+  PORT: 1883
+  USER_NAME: '6384037102'
+NO_DETECTION_TIMEOUT: 15
+NO_FRAMES_COLLECT: 30
+REF_FRAME_PATH: ref.png
+SOURCE: 0
+STORED_DIR: collected_data
+app_password: admin123
+tflite_labels_path: models/labels.txt
+tflite_model_path: models/model.tflite
+threshold: 50

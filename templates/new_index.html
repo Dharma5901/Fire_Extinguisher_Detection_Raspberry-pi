@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Fire Extinguisher Detector - UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="{{ url_for('static', filename='images/icon.png') }}">
+
+    <style>
+        body {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            background-image: url("{{ url_for('static', filename='images/background.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin: 20px;
+            color: #333;
+        }
+
+        .top-links {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .link-box {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .link-box a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .link-box a:hover {
+            text-decoration: underline;
+        }
+
+        h2 {
+            color: #444;
+            margin-bottom: 10px;
+        }
+
+        form {
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="file"] {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            padding: 8px;
+            margin: 8px 0;
+            width: 100%;
+            max-width: 500px;
+            border: 3px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #88c2d3;
+            border: none;
+            color: rgb(5, 5, 5);
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+            color: white;
+        }
+
+        #ref_img {
+            max-width: none !important;
+            height: auto !important;
+        }
+
+        #collection_status,
+        #app_status {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .status-text {
+            padding: 8px 12px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .running {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .stopped {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        #admin_section,
+        #mqtt_section,
+        #config_section {
+            border: 2px solid white;
+            background-color: rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px auto;
+            color: #000;
+            width: 80%;
+            max-width: 520px;
+        }
+
+        .toggle-password {
+            cursor: pointer;
+            margin-left: 5px;
+            font-size: 20px;
+        }
+
+        #loader {
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-links">
+        <div class="link-box">
+            <a href="{{ url_for('status_page_backup') }}">STATUS PAGE</a>
+        </div>
+        <div class="link-box">
+            <a href="{{ url_for('logout') }}">LOGOUT</a>
+        </div>
+    </div>
+
+    <h2 style="text-align: center;">Fire Extinguisher Detector UI</h2>
+    <hr>
+
+    <h3>1. UPDATE CONFIGURATION</h3>
+    <form id="configForm">
+        <div style="display: flex; gap: 30px;">
+            <div id="config_section">
+                <h4>CONFIGURATION SETTINGS</h4>
+                <label>Interval Seconds:</label>
+                <input type="number" name="INTERVAL_SECONDS" value="{{ config.INTERVAL_SECONDS }}" required><br>
+                <label>Camera Source (e.g., 0):</label>
+                <input type="number" name="SOURCE" value="{{ config.SOURCE }}"><br>
+                <label>Number of Frames to be Collect:</label>
+                <input type="number" name="NO_FRAMES_COLLECT" value="{{ config.NO_FRAMES_COLLECT }}"><br>
+                <label>Inference FPS:</label>
+                <input type="number" name="INFERENCE_FPS" value="{{ config.INFERENCE_FPS }}" required><br>
+                <label>No Detection Timeout (sec):</label>
+                <input type="number" name="NO_DETECTION_TIMEOUT" value="{{ config.NO_DETECTION_TIMEOUT }}" required><br>
+                <label>Detection Threshold (frames):</label>
+                <input type="number" name="DETECTION_THRESHOLD" value="{{ config.DETECTION_THRESHOLD }}" required><br>
+                <label>Motion Threshold:</label>
+                <input type="number" name="MOTION_THRESHOLD" value="{{ config.get('MOTION_THRESHOLD', 10000) }}" min="1000"><br>
+                <label for="WAIT_TIME">Wait Time (seconds):</label>
+                <input type="number" id="WAIT_TIME" name="WAIT_TIME" value="{{ config.get('WAIT_TIME', 30) }}" min="1">
+            </div>
+
+            <div id="admin_section">
+                <h4>ADMIN ONLY</h4>
+                <label>Device ID:</label>
+                <input type="text" name="DEVICE_ID" value="{{ config.DEVICE_ID }}" readonly><br>
+                <label>Storage Directory:</label>
+                <input type="text" name="STORED_DIR" value="{{ config.STORED_DIR }}"><br>
+                <label>Master Device Name:</label>
+                <input type="text" name="MASTER_DEVICE_NAME" value="{{ config.MASTER_DEVICE_NAME }}" required><br>
+                <label>Master IP Address:</label>
+                <input type="text" name="MASTER_IP_ADDRESS" value="{{ config.MASTER_IP_ADDRESS }}" required><br>
+                <label>Master SCP Dir:</label>
+                <input type="text" name="MASTER_SCP_DIR" value="{{ config.MASTER_SCP_DIR }}"><br>
+            </div>
+
+            <div id="mqtt_section">
+                <h4>MQTT SETTINGS</h4>
+                <label>MQTT Broker IP:</label>
+                <input type="text" name="MQTT_BROKER" value="{{ config.MQTT.BROKER if config.MQTT }}"
+                    placeholder="e.g. 192.168.1.100"><br>
+
+                <label>MQTT Port:</label>
+                <input type="number" name="MQTT_PORT" value="{{ config.MQTT.PORT if config.MQTT }}"
+                    placeholder="1883"><br>
+
+                <label>MQTT_USER_NAME:</label>
+                <input type="text" name="MQTT_USER_NAME" value="{{ config.MQTT.USER_NAME if config.MQTT }}"><br>
+
+                <label>MQTT_PASSWORD:</label>
+                <input type="password" name="MQTT_PASSWORD" value="{{ config.MQTT.PASSWORD if config.MQTT }}"
+                    style="width: 100%; max-width: 500px; padding: 8px; border: 3px solid #ccc; border-radius: 4px;">
+
+
+                <label>MQTT Alert Topic:</label>
+                <input type="text" name="MQTT_ALERT_TOPIC" value="{{ config.MQTT.ALERT_TOPIC if config.MQTT }}"><br>
+
+                <label>MQTT Device Topic:</label>
+                <input type="text" name="MQTT_DEVICE_TOPIC" value="{{ config.MQTT.DEVICE_TOPIC if config.MQTT }}"><br>
+                
+                <label>MQTT Error Topic:</label>
+                <input type="text" name="MQTT_ERROR_TOPIC" value="{{ config.MQTT.ERROR_TOPIC if config.MQTT }}"><br>
+                <br>
+                <br>
+                <br>
+                <label><strong>Admin Password:</strong></label>
+                <input type="password" id="admin_password" name="admin_password"
+                    placeholder="Required to save changes"><br>
+
+            </div>
+
+        </div>
+        <br>
+        <button type="submit">SAVE CONFIGURATION</button>
+    </form>
+    <hr>
+
+    <h3>2. CAMERA VIEW</h3>
+    <div style="position: relative; display: inline-block;">
+        <img id="live_feed" src="" style="max-width: 100%; height: auto; background: #000;">
+        <canvas id="bbox_canvas" style="position: absolute; left: 0; top: 0;"></canvas>
+    </div>
+    <br>
+    <button id="start_cam_btn">START CAMERA</button>
+    <button id="stop_cam_btn" disabled>STOP CAMERA</button>
+    <button id="draw_bbox_btn" disabled>DRAW BOUNDNING BOX</button>
+    <button id="save_bbox_btn" disabled>SAVE BOUNDNING BOX</button>
+    <hr>
+
+    <h3>3. SET REFERENCE FRAME</h3>
+    <img id="ref_img" src="" width="640" height="480" style="border: 1px solid #ccc; display: none;">
+    <br>
+    <button id="start_ref_cam_btn">START CAMERA</button>
+    <button id="stop_ref_cam_btn" disabled>STOP CAMERA</button>
+    <button id="capture_ref_btn" disabled>CAPTURE REFERENCE FRAME</button>
+    <p id="ref_status"></p>
+    <hr>
+
+    <h3>4. FRAME COLLECTION</h3>
+
+    <div id="collection_section" style="display: flex; gap: 20px; align-items: center;">
+        <button type="button" id="startCollectionBtn" onclick="startFrameCollection()">START FRAME COLLECTION</button>
+        <button type="button" id="stopCollectionBtn" onclick="stopFrameCollection()">STOP FRAME COLLECTION</button>
+        <p id="collection_status" style="margin-left: 20px;"></p>
+    </div>
+
+    <h3>5. APPLICATION CONTROL</h3>
+    <div>
+        <div id="startPasswordField" style="display: none;">
+            <input type="password" id="startPassword" placeholder="ENTER PASSWORD">
+            <button onclick="submitStartApplication()">SUBMIT</button>
+        </div>
+        <button id="startAppBtn" onclick="document.getElementById('startPasswordField').style.display='block'">START
+            APPLICATION</button>
+        <div id="loader" style="margin-top: 15px;">
+            <p>Starting application...</p>
+        </div>
+        <hr>
+
+        <h3>6. LAST DETECTION RESULT</h3>
+        <div id="detection_result" style="padding: 10px; border: 1px solid #ccc; width: 50%;">
+            <p id="detected_count">DETECTED COUNT: --</p>
+            <p id="detection_status">STATUS: --</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/new_script.js') }}"></script>
+</body>
+
+</html>

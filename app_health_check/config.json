@@ -1,0 +1,17 @@
+{
+  "settings": {
+    "host": "128.199.105.65",
+    "port": 1883,
+    "username": "iot",
+    "password": "Xr82Dm4cTq9LfvE2",
+    "topic": "SBEML/LS/FIREEXT/DEVICE/02",
+    "device_id": "70577dbf3c494d508aa7fc622052634d",
+    "condo_name": "Le-Shantier",
+    "log_path": "health_check_logs",
+    "check_interval": 10,
+    "heartbeat_interval": 3600
+  },
+  "service": {
+    "name": "fire_extinguisher.service"
+  }
+}

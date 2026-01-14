@@ -1,0 +1,40 @@
+blinker
+coloredlogs
+docopt
+flask
+flatbuffers
+hbmqtt
+humanfriendly
+itsdangerous
+jinja2
+markupsafe
+mpmath
+# onnxruntime
+opencv-python-headless
+packaging
+paho-mqtt
+passlib
+pillow
+protobuf
+python-dotenv
+pyyaml
+six
+sympy
+transitions
+websockets
+werkzeug
+dotenv
+
+# Raspberry Pi compatible additions:
+tflite-runtime
+picamera2
+numpy==1.24.4  # Stable on Raspberry Pi, avoids OpenBLAS/libcblas import errors
+
+# ===================== SYSTEM DEPENDENCIES ===================== #
+# These must be installed manually with apt (not pip):
+# sudo apt-get install libopenblas-dev
+# sudo apt-get install libatlas-base-dev
+# sudo apt-get install python3-opencv
+# sudo apt install ffmpeg libavcodec58 libavformat58 libavutil56 libswscale5
+
+

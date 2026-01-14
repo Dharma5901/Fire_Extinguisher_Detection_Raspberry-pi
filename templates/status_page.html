@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Application Status</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/icon.png') }}">
+
+    <style>
+        body {
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            background-image: url("{{ url_for('static', filename='images/background.jpg') }}");
+            background-color: #9bebee;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            color: #fff;
+            text-shadow: 1px 1px 4px #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            text-decoration: underline;
+        }
+
+        .status {
+            font-size: 50px;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.7);
+            color: #000;
+        }
+
+        .running {
+            color: #00ff00;
+        }
+
+        .stopped {
+            color: #ff4444;
+        }
+
+        input[type="password"],
+        input[type="text"] {
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 20px;
+            width: 350px;
+            border-radius: 8px;
+            border: none;
+            font-family:Verdana, Geneva, Tahoma, sans-serif;
+            letter-spacing: normal;
+        }
+
+
+        .toggle-password {
+            cursor: pointer;
+            margin-left: 10px;
+            font-size: 22px;
+        }
+
+        button {
+            margin-top: 20px;
+            background-color: #ffffff;
+            color: #000;
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #f7be03;
+            color: #000000;
+        }
+
+        #loader {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>APPLICATION STATUS</h2>
+
+    <div class="status {{ 'running' if status == 'Application is running' else 'stopped' }}">
+        {{ status }}
+    </div>
+
+    <!-- Stop Application Section -->
+    <div>
+        <div id="stopPasswordField" style="display: none;">
+            <input type="password" id="stopPassword" placeholder="ENTER PASSWORD" required>
+            <span class="toggle-password" onclick="togglePassword(event, 'stopPassword', this)">👁️</span>
+            <br>
+            <button onclick="submitStopApplication()">Submit</button>
+        </div>
+        <button onclick="document.getElementById('stopPasswordField').style.display='block'">
+            Stop Application
+        </button>
+    </div>
+
+    <!-- Loader -->
+    <div id="loader" style="display: none;">
+        <img src="{{ url_for('static', filename='images/loader.gif') }}" alt="Loading..." width="50">
+        <p>Processing...</p>
+    </div>
+
+    <!-- Back to Home Button -->
+    <form action="{{ url_for('new_index') }}" method="get">
+        <button type="submit">Back to Home</button>
+    </form>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/new_script.js') }}"></script>
+
+</body>
+
+</html>

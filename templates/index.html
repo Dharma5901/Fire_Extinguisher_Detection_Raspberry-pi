@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fire Extinguisher Detector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 20px;
+            color: #333;
+        }
+jsonify
+        h2 {
+            color: #444;
+            margin-bottom: 10px;
+        }
+
+        form {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="file"] {
+            padding: 8px;
+            margin: 8px 0;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #007bff;
+            border: none;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        img {
+            margin-top: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        ul {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <a href="{{ url_for('logout') }}" style="float:right; margin-top:10px;">Logout</a>
+
+    <h2>Fire Extinguisher Detector Web UI</h2>
+
+    <h3>1. Update Configuration</h3>
+    <form id="configForm">
+        <div style="display: flex; gap: 30px;">
+            <div>
+                <label>Interval Seconds:</label>
+                <input type="number" name="INTERVAL_SECONDS" value="{{ config.INTERVAL_SECONDS }}" required><br>
+
+                <label>Camera Source (e.g., 0):</label>
+                <input type="number" name="SOURCE" value="{{ config.SOURCE }}"><br>
+            </div>
+
+            <div>
+                <h4>Admin Only</h4>
+                <label>Device ID:</label>
+                <input type="text" name="DEVICE_ID" value="{{ config.DEVICE_ID }}" readonly ><br>
+
+                <label>Storage Directory:</label>
+                <input type="text" name="STORED_DIR" value="{{ config.STORED_DIR }}"><br>
+
+                <label>Number of Frames to be Collect:</label>
+                <input type="number" name="NO_FRAMES_COLLECT" value="{{ config.NO_FRAMES_COLLECT }}"><br>
+
+                <label>Master Device Name:</label>
+                <input type="text" name="MASTER_DEVICE_NAME" value="{{ config.MASTER_DEVICE_NAME }}" required><br>
+
+                <label>Master IP Address:</label>
+                <input type="text" name="MASTER_IP_ADDRESS" value="{{ config.MASTER_IP_ADDRESS }}" required><br>
+
+                <label>Master SCP Dir:</label>
+                <input type="text" name="MASTER_SCP_DIR" value="{{ config.MASTER_SCP_DIR }}"><br>
+
+                <hr>
+
+                <h4>MQTT Settings </h4>
+
+                <label>MQTT Broker IP:</label>
+                <input type="text" name="MQTT_BROKER" value="{{ config.MQTT.BROKER if config.MQTT }}" placeholder="e.g. 192.168.1.100"><br>
+
+                <label>MQTT Port:</label>
+                <input type="number" name="MQTT_PORT" value="{{ config.MQTT.PORT if config.MQTT }}" placeholder="1883"><br>
+
+                <label>MQTT Topic:</label>
+                <input type="text" name="MQTT_TOPIC" value="{{ config.MQTT.TOPIC if config.MQTT }}"><br>
+
+                <label><strong>Admin Password:</strong></label>
+                <input type="password" name="admin_password" placeholder="Required to change right side"><br>
+            </div>
+        </div>
+
+        <br>
+        <button type="submit">Save Configuration</button>
+    </form>
+
+    <h3>2.Camera View</h3>
+
+    <div style="position: relative; display: inline-block;">
+        <img id="live_feed" src="" width="640" height="480" style="display: block; background: #000;">
+        <canvas id="bbox_canvas" width="640" height="480" style="position: absolute; left: 0; top: 0;"></canvas>
+    </div>
+    <br>
+    <button id="start_cam_btn">Start Camera</button>
+    <button id="stop_cam_btn" disabled>Stop Camera</button>
+    <button id="draw_bbox_btn" disabled>Draw Bounding Box</button>
+    <button id="save_bbox_btn" disabled>Save Bounding Box</button>
+
+    <h3>3.Set Reference Frame</h3>
+
+    <img id="ref_img" src="" width="640" height="480" style="border: 1px solid #ccc; display: none;">
+    <br>
+    <button id="start_ref_cam_btn">Start Camera</button>
+    <button id="stop_ref_cam_btn" disabled>Stop Camera</button>
+    <button id="capture_ref_btn" disabled>Capture Reference Frame</button>
+    <p id="ref_status"></p>
+
+    <h3>4.Frame Collection</h3>
+
+    <div id="collection_section">
+        <form id="collection_form">
+            <button type="submit">Start Frame Collection</button>
+        </form>
+        <p id="collection_status"></p>
+    </div>
+
+    <hr>
+    <h3>5. Inference Control</h3>
+    {% if app_running %}
+    <p> Application is running...</p>
+    <form action="{{ url_for('stop_inference') }}" method="post">
+        <button type="submit">Stop Application</button>
+    </form>
+    {% else %}
+    <form action="{{ url_for('start_inference') }}" method="post">
+        <button type="submit">Start Application</button>
+    </form>
+    {% endif %}
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul>
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

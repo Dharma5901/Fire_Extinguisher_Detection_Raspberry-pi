@@ -1,0 +1,12 @@
+{
+    "settings": {
+      "host": "159.65.152.75",
+      "log_path": "logs",
+      "topic": "SBEML/01/",
+      "username": "6384037102",
+      "password": "katomaran2015$",
+      "port": 1883,
+      "device_id": "001234500",
+      "condo_name":"greenbotz"
+    }
+ }
